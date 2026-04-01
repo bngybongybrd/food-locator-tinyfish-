@@ -1,5 +1,6 @@
 export type MarketCode = "sg" | "jp" | (string & {});
 export type EvidenceStrategy = "editorial_first" | "specialist_first" | "hybrid";
+export type BudgetBand = "$" | "$$" | "$$$" | "$$$$";
 export type SourceClass =
   | "specialist"
   | "editorial"
@@ -23,12 +24,35 @@ export type ClaimBucket = "food" | "value" | "experience" | "freshness" | "hype"
 export type ClaimSentiment = "positive" | "negative";
 export type ActivationStage = "primary" | "fallback" | "optional";
 
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+}
+
+export interface MapBounds {
+  north: number;
+  south: number;
+  east: number;
+  west: number;
+}
+
 export interface RestaurantInput {
   marketCode: MarketCode;
   restaurantName: string;
   city: string;
   url?: string;
   sampleSlug?: string;
+  mode?: "mock" | "live" | "auto";
+}
+
+export interface RecommendationQuery {
+  marketCode: MarketCode;
+  city: string;
+  craving?: string;
+  area?: string;
+  vibe?: string;
+  budget?: BudgetBand | "";
+  bounds?: MapBounds | null;
   mode?: "mock" | "live" | "auto";
 }
 
@@ -183,6 +207,39 @@ export interface RestaurantAnalysisResult {
   repeatedNegatives: string[];
   hypeWarning: string | null;
   sourceDocuments: SourceDocument[];
+}
+
+export interface RecommendationProfile {
+  sampleSlug: string;
+  restaurantName: string;
+  neighborhood: string;
+  coordinates: GeoPoint;
+  cuisineTags: string[];
+  vibeTags: string[];
+  bestFor: string[];
+  priceBand: BudgetBand;
+  shortPitch: string;
+}
+
+export interface RecommendationOption {
+  rank: number;
+  rankScore: number;
+  fitScore: number;
+  reasons: string[];
+  profile: RecommendationProfile;
+  analysis: RestaurantAnalysisResult;
+}
+
+export interface RecommendationResult {
+  query: RecommendationQuery;
+  market: {
+    code: MarketCode;
+    label: string;
+  };
+  generatedAt: string;
+  summary: string;
+  recommendedFor: string[];
+  recommendations: RecommendationOption[];
 }
 
 export interface RatingNormalizationProfile {

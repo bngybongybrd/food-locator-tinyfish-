@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TrueTaste",
-  description: "Singapore-first restaurant trust engine built for open-web evidence."
+  title: "Food Finder",
+  description: "Map-first restaurant discovery powered by TinyFish and open-web evidence."
 };
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
-# TrueTaste
+# Food Finder
 
-Singapore-first, Japan-next restaurant trust engine with a shared scoring core, shared TinyFish provider boundary, and market-pack architecture.
+Singapore-first, Japan-next restaurant discovery app with a shared scoring core, shared TinyFish provider boundary, and market-pack architecture.
 
 ## What is included
 
@@ -22,11 +22,20 @@ Set the values in `.env.example`:
 
 ```bash
 TINYFISH_API_KEY=
-TINYFISH_BASE_URL=
+TINYFISH_BASE_URL=https://agent.tinyfish.ai
+TINYFISH_BROWSER_PROFILE=lite
+TINYFISH_ENABLE_PROXY=false
 MOCK_MODE=true
 ```
 
-`MOCK_MODE=true` keeps the UI on deterministic seeded data, which is the default-friendly path for local development and demos. Set `MOCK_MODE=false` and provide TinyFish credentials to activate live extraction.
+`MOCK_MODE=true` keeps the UI on deterministic seeded data, which is the default-friendly path for local development and demos. Set `MOCK_MODE=false` and provide TinyFish credentials to activate live extraction from Singapore blogs, Reddit, Google, and the Japan expansion sources.
+
+## Current product shape
+
+- map-first browsing with an embedded OpenStreetMap surface
+- viewport-aware recommendations that update when the user pans or zooms
+- `mode: auto` search flow that uses TinyFish live scoring when credentials are present
+- mock fallback for predictable demos and fast local development
 
 ## Scripts
 

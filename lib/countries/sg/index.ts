@@ -15,7 +15,7 @@ export const singaporePack: MarketPack = {
   normalizationBundle: singaporeNormalization,
   lexicon: singaporeLexicon,
   fallbackPolicy: {
-    minimumPrimarySources: 2,
+    minimumPrimarySources: 1,
     allowFallback: true
   }
 };

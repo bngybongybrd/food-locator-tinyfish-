@@ -11,6 +11,8 @@ import type {
 import { scoreRestaurant } from "@/lib/scoring";
 import { TinyFishProvider } from "@/lib/tinyfish/provider";
 
+const liveAnalysisCache = new Map<string, Promise<RestaurantAnalysisResult>>();
+
 const shouldUseMock = (input: RestaurantInput) => {
   if (input.mode === "mock") {
     return true;
@@ -41,9 +43,9 @@ const pickPrimaryPlugins = (market: MarketPack, input: RestaurantInput) => {
   if (market.evidenceStrategy === "editorial_first") {
     const editorial = primaryPlugins
       .filter((plugin) => plugin.sourceClass === "editorial")
-      .slice(0, 5);
+      .slice(0, 1);
 
-    return editorial.length ? editorial : primaryPlugins.slice(0, 5);
+    return editorial.length ? editorial : primaryPlugins.slice(0, 1);
   }
 
   return primaryPlugins.slice(0, 3);
@@ -104,6 +106,20 @@ export const analyzeRestaurant = async (
     });
   }
 
+  const cacheKey = JSON.stringify({
+    marketCode: input.marketCode,
+    restaurantName: input.restaurantName,
+    city: input.city,
+    url: input.url ?? null,
+    sampleSlug: input.sampleSlug ?? null
+  });
+  const cached = liveAnalysisCache.get(cacheKey);
+
+  if (cached) {
+    return cached;
+  }
+
+  const run = (async () => {
   const tinyFish = new TinyFishProvider();
   const primaryPlugins = pickPrimaryPlugins(market, input);
   const primaryDocuments = (
@@ -136,4 +152,14 @@ export const analyzeRestaurant = async (
     market,
     documents
   });
+  })();
+
+  liveAnalysisCache.set(cacheKey, run);
+
+  try {
+    return await run;
+  } catch (error) {
+    liveAnalysisCache.delete(cacheKey);
+    throw error;
+  }
 };

@@ -199,7 +199,11 @@ export const transformTinyFishResult = (
     text: review.text,
     dishMentions: review.dish_mentions,
     detailLevel:
-      review.text.length > 320 ? "long" : review.text.length > 120 ? "medium" : "short",
+      review.text.length > 320
+        ? ("long" as const)
+        : review.text.length > 120
+          ? ("medium" as const)
+          : ("short" as const),
     reviewerQuality: inferReviewerQuality(review.author_meta),
     sentimentBalance:
       review.text.toLowerCase().includes("but") || review.text.toLowerCase().includes("however")
@@ -245,6 +249,34 @@ export const transformTinyFishResult = (
       lowerSummaries.includes("visited") || lowerSummaries.includes("tried") ? 0.9 : 0.65
   };
 };
+
+export const createFailedSourceDocument = (
+  context: SourcePluginContext,
+  message: string
+): SourceDocument => ({
+  id: `${context.market.marketCode}:${context.plugin.id}:${context.candidate.domain}`,
+  sourceId: context.plugin.id,
+  sourceName: context.plugin.displayName,
+  sourceClass: context.plugin.sourceClass,
+  documentKind: context.plugin.documentKind,
+  marketCode: context.market.marketCode,
+  status: "failed",
+  matchedName: context.entity.name,
+  canonicalUrl: context.candidate.url ?? null,
+  locationText: context.entity.city,
+  rawRating: null,
+  ratingScaleMax: null,
+  reviewCount: null,
+  priceLevel: null,
+  summaryNotes: [],
+  errors: [message],
+  reviews: [],
+  articleMatchConfidence: 0,
+  evidenceDensity: 0,
+  isDirectReview: false,
+  isRoundup: false,
+  firsthandSignal: 0
+});
 
 const clampDensity = (signals: number, reviews: SourceDocument["reviews"]) => {
   const totalClaims = reviews.reduce(

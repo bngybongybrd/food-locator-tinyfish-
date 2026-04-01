@@ -438,5 +438,325 @@ export const singaporeFixtures: MarketFixture[] = [
         ]
       }
     ]
+  },
+  {
+    slug: "sg-lagoon-claypot",
+    label: "Lagoon Claypot Kitchen",
+    input: {
+      marketCode: "sg",
+      restaurantName: "Lagoon Claypot Kitchen",
+      city: "Singapore",
+      mode: "mock",
+      sampleSlug: "sg-lagoon-claypot"
+    },
+    entity: {
+      name: "Lagoon Claypot Kitchen",
+      city: "Singapore",
+      marketCode: "sg",
+      countryLabel: "Singapore",
+      canonicalSlug: "lagoon-claypot-kitchen-singapore",
+      categoryHints: ["zi char", "claypot", "seafood"],
+      locationHints: ["Katong", "Singapore"]
+    },
+    sourceDocuments: [
+      {
+        id: "sg:danielfooddiary:lagoon-claypot",
+        sourceId: "daniel-food-diary-sg",
+        sourceName: "DanielFoodDiary",
+        sourceClass: "editorial",
+        documentKind: "editorial_review",
+        marketCode: "sg",
+        status: "success",
+        matchedName: "Lagoon Claypot Kitchen",
+        canonicalUrl: "https://danielfooddiary.com/lagoon-claypot-kitchen",
+        locationText: "Katong, Singapore",
+        rawRating: null,
+        ratingScaleMax: null,
+        reviewCount: null,
+        priceLevel: "$$",
+        summaryNotes: ["Excellent claypot rice crust, generous portions, louder group setting."],
+        errors: [],
+        articleMatchConfidence: 0.9,
+        evidenceDensity: 0.84,
+        isDirectReview: true,
+        isRoundup: false,
+        firsthandSignal: 0.9,
+        reviews: [
+          {
+            authorName: "Editor",
+            authorMeta: "food writer",
+            dateText: "6 weeks ago",
+            rating: null,
+            text: "The claypot rice arrives with a satisfying crisp edge and the seafood portions feel fair for the price, though it gets loud once families pile in.",
+            dishMentions: ["claypot rice", "seafood"],
+            detailLevel: "long",
+            reviewerQuality: "established",
+            sentimentBalance: "balanced",
+            recencyBucket: "fresh",
+            extractedClaims: [
+              {
+                bucket: "food",
+                sentiment: "positive",
+                target: "claypot rice crust",
+                confidence: 0.92,
+                reviewWeight: 0,
+                sourceId: "daniel-food-diary-sg",
+                evidenceSnippet: "The claypot rice arrives with a satisfying crisp edge.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "value",
+                sentiment: "positive",
+                target: "portion value",
+                confidence: 0.88,
+                reviewWeight: 0,
+                sourceId: "daniel-food-diary-sg",
+                evidenceSnippet: "Seafood portions feel fair for the price.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "experience",
+                sentiment: "negative",
+                target: "noise level",
+                confidence: 0.74,
+                reviewWeight: 0,
+                sourceId: "daniel-food-diary-sg",
+                evidenceSnippet: "It gets loud once families pile in.",
+                reviewIndex: 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sg:google:lagoon-claypot",
+        sourceId: "google-sg",
+        sourceName: "Google Maps Singapore",
+        sourceClass: "google",
+        documentKind: "broad_review",
+        marketCode: "sg",
+        status: "success",
+        matchedName: "Lagoon Claypot Kitchen",
+        canonicalUrl: "https://maps.google.com/?cid=lagoon-claypot",
+        locationText: "Katong, Singapore",
+        rawRating: 4.4,
+        ratingScaleMax: 5,
+        reviewCount: 401,
+        priceLevel: "$$",
+        summaryNotes: ["Group-friendly with reliable value, but waits spike on weekends."],
+        errors: [],
+        articleMatchConfidence: 0.85,
+        evidenceDensity: 0.78,
+        isDirectReview: true,
+        isRoundup: false,
+        firsthandSignal: 0.7,
+        reviews: [
+          {
+            authorName: "Claypot fan",
+            authorMeta: "84 reviews",
+            dateText: "1 month ago",
+            rating: 4,
+            text: "Good value for sharing and the claypot rice stays fragrant, but expect a queue on Friday night.",
+            dishMentions: ["claypot rice"],
+            detailLevel: "medium",
+            reviewerQuality: "established",
+            sentimentBalance: "balanced",
+            recencyBucket: "recent",
+            extractedClaims: [
+              {
+                bucket: "value",
+                sentiment: "positive",
+                target: "sharing value",
+                confidence: 0.84,
+                reviewWeight: 0,
+                sourceId: "google-sg",
+                evidenceSnippet: "Good value for sharing.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "food",
+                sentiment: "positive",
+                target: "claypot rice",
+                confidence: 0.82,
+                reviewWeight: 0,
+                sourceId: "google-sg",
+                evidenceSnippet: "The claypot rice stays fragrant.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "experience",
+                sentiment: "negative",
+                target: "queue",
+                confidence: 0.72,
+                reviewWeight: 0,
+                sourceId: "google-sg",
+                evidenceSnippet: "Expect a queue on Friday night.",
+                reviewIndex: 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    slug: "sg-harbour-ember",
+    label: "Harbour Ember Yakitori",
+    input: {
+      marketCode: "sg",
+      restaurantName: "Harbour Ember Yakitori",
+      city: "Singapore",
+      mode: "mock",
+      sampleSlug: "sg-harbour-ember"
+    },
+    entity: {
+      name: "Harbour Ember Yakitori",
+      city: "Singapore",
+      marketCode: "sg",
+      countryLabel: "Singapore",
+      canonicalSlug: "harbour-ember-yakitori-singapore",
+      categoryHints: ["yakitori", "japanese grill", "bar"],
+      locationHints: ["Duxton", "Singapore"]
+    },
+    sourceDocuments: [
+      {
+        id: "sg:therantingpanda:harbour-ember",
+        sourceId: "therantingpanda-sg",
+        sourceName: "The Ranting Panda",
+        sourceClass: "editorial",
+        documentKind: "editorial_review",
+        marketCode: "sg",
+        status: "success",
+        matchedName: "Harbour Ember Yakitori",
+        canonicalUrl: "https://therantingpanda.com/harbour-ember-yakitori",
+        locationText: "Duxton, Singapore",
+        rawRating: null,
+        ratingScaleMax: null,
+        reviewCount: null,
+        priceLevel: "$$$",
+        summaryNotes: ["Smoky skewers, good pacing, expensive but worthwhile for date-night energy."],
+        errors: [],
+        articleMatchConfidence: 0.89,
+        evidenceDensity: 0.83,
+        isDirectReview: true,
+        isRoundup: false,
+        firsthandSignal: 0.88,
+        reviews: [
+          {
+            authorName: "Reviewer",
+            authorMeta: "editorial team",
+            dateText: "2 months ago",
+            rating: null,
+            text: "Skewers arrive with excellent char and the bar team keeps the evening moving, though the bill climbs quickly if you order widely.",
+            dishMentions: ["skewers"],
+            detailLevel: "long",
+            reviewerQuality: "established",
+            sentimentBalance: "balanced",
+            recencyBucket: "recent",
+            extractedClaims: [
+              {
+                bucket: "food",
+                sentiment: "positive",
+                target: "char on skewers",
+                confidence: 0.91,
+                reviewWeight: 0,
+                sourceId: "therantingpanda-sg",
+                evidenceSnippet: "Skewers arrive with excellent char.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "experience",
+                sentiment: "positive",
+                target: "service pacing",
+                confidence: 0.83,
+                reviewWeight: 0,
+                sourceId: "therantingpanda-sg",
+                evidenceSnippet: "The bar team keeps the evening moving.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "value",
+                sentiment: "negative",
+                target: "bill size",
+                confidence: 0.78,
+                reviewWeight: 0,
+                sourceId: "therantingpanda-sg",
+                evidenceSnippet: "The bill climbs quickly if you order widely.",
+                reviewIndex: 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sg:google:harbour-ember",
+        sourceId: "google-sg",
+        sourceName: "Google Maps Singapore",
+        sourceClass: "google",
+        documentKind: "broad_review",
+        marketCode: "sg",
+        status: "success",
+        matchedName: "Harbour Ember Yakitori",
+        canonicalUrl: "https://maps.google.com/?cid=harbour-ember",
+        locationText: "Duxton, Singapore",
+        rawRating: 4.6,
+        ratingScaleMax: 5,
+        reviewCount: 292,
+        priceLevel: "$$$",
+        summaryNotes: ["Late-night favorite with reliable skewers and polished service."],
+        errors: [],
+        articleMatchConfidence: 0.86,
+        evidenceDensity: 0.8,
+        isDirectReview: true,
+        isRoundup: false,
+        firsthandSignal: 0.75,
+        reviews: [
+          {
+            authorName: "Night diner",
+            authorMeta: "47 reviews",
+            dateText: "3 weeks ago",
+            rating: 5,
+            text: "Great late-night yakitori spot with attentive service and nicely paced courses, even if it is not cheap.",
+            dishMentions: ["yakitori"],
+            detailLevel: "medium",
+            reviewerQuality: "established",
+            sentimentBalance: "balanced",
+            recencyBucket: "fresh",
+            extractedClaims: [
+              {
+                bucket: "food",
+                sentiment: "positive",
+                target: "yakitori",
+                confidence: 0.86,
+                reviewWeight: 0,
+                sourceId: "google-sg",
+                evidenceSnippet: "Great late-night yakitori spot.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "experience",
+                sentiment: "positive",
+                target: "service",
+                confidence: 0.81,
+                reviewWeight: 0,
+                sourceId: "google-sg",
+                evidenceSnippet: "Attentive service and nicely paced courses.",
+                reviewIndex: 0
+              },
+              {
+                bucket: "value",
+                sentiment: "negative",
+                target: "price",
+                confidence: 0.7,
+                reviewWeight: 0,
+                sourceId: "google-sg",
+                evidenceSnippet: "It is not cheap.",
+                reviewIndex: 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ];

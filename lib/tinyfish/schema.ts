@@ -31,8 +31,40 @@ export const tinyFishSourceSchema = z.object({
   errors: z.array(z.string())
 });
 
+export const tinyFishRestaurantSearchSchema = z.object({
+  restaurants: z.array(
+    z.object({
+      name: z.string(),
+      maps_url: z.string().nullable(),
+      neighborhood: z.string().nullable(),
+      address: z.string().nullable(),
+      price_level: z.string().nullable(),
+      raw_rating: z.number().nullable(),
+      review_count: z.number().nullable(),
+      cuisine_tags: z.array(z.string()),
+      summary: z.string().nullable(),
+      latitude: z.number().nullable(),
+      longitude: z.number().nullable()
+    })
+  ),
+  notes: z.array(z.string()).default([]),
+  errors: z.array(z.string()).default([])
+});
+
 export const tinyFishRunResponseSchema = z.object({
-  result: z.unknown()
+  run_id: z.string().nullable().optional(),
+  status: z.enum(["PENDING", "RUNNING", "COMPLETED", "FAILED", "CANCELLED"]).optional(),
+  result: z.unknown().nullable(),
+  streaming_url: z.string().nullable().optional(),
+  error: z
+    .object({
+      message: z.string(),
+      category: z.string().optional(),
+      code: z.string().optional(),
+      retry_after: z.number().optional()
+    })
+    .nullable()
+    .optional()
 });
 
 export type TinyFishSourceSchema = z.infer<typeof tinyFishSourceSchema>;

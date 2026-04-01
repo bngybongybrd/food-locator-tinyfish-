@@ -1,4 +1,5 @@
 import type { MarketFixture } from "@/lib/domain/types";
+import { japanExtraFixtures } from "@/data/mock/jp/extra";
 
 export const japanFixtures: MarketFixture[] = [
   {
@@ -140,5 +141,6 @@ export const japanFixtures: MarketFixture[] = [
         ]
       }
     ]
-  }
+  },
+  ...japanExtraFixtures
 ];
